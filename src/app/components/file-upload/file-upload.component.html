@@ -1,0 +1,23 @@
+<div class="upload-container">
+  <p-card header="Upload Garmin Activities CSV">
+    <div class="upload-content">
+      <p class="instructions">
+        Upload your Garmin activities CSV file to view statistics and charts.
+      </p>
+
+      @if (errorMessage) {
+        <p-message severity="error" [text]="errorMessage" />
+      }
+
+      <p-fileUpload
+        mode="basic"
+        chooseLabel="Choose CSV File"
+        accept=".csv"
+        [maxFileSize]="10000000"
+        (onSelect)="onFileSelect($event)"
+        (onClear)="onClear()"
+        [auto]="true"
+      />
+    </div>
+  </p-card>
+</div>

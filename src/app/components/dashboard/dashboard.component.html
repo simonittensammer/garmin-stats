@@ -1,0 +1,145 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Activity Dashboard</h1>
+    <p-button
+      label="Upload New File"
+      icon="pi pi-upload"
+      (onClick)="uploadNewFile()"
+      styleClass="p-button-outlined"
+    />
+  </div>
+
+  <!-- Summary Stats -->
+  <div class="stats-grid">
+    <p-card>
+      <div class="stat-card">
+        <i class="pi pi-chart-line stat-icon"></i>
+        <div class="stat-content">
+          <span class="stat-label">Total Activities</span>
+          <span class="stat-value">{{ totalActivities }}</span>
+        </div>
+      </div>
+    </p-card>
+
+    <p-card>
+      <div class="stat-card">
+        <i class="pi pi-map-marker stat-icon"></i>
+        <div class="stat-content">
+          <span class="stat-label">Total Distance</span>
+          <span class="stat-value">{{ totalDistance.toFixed(2) }} km</span>
+        </div>
+      </div>
+    </p-card>
+
+    <p-card>
+      <div class="stat-card">
+        <i class="pi pi-bolt stat-icon"></i>
+        <div class="stat-content">
+          <span class="stat-label">Total Calories</span>
+          <span class="stat-value">{{ totalCalories.toLocaleString() }}</span>
+        </div>
+      </div>
+    </p-card>
+
+    <p-card>
+      <div class="stat-card">
+        <i class="pi pi-heart stat-icon"></i>
+        <div class="stat-content">
+          <span class="stat-label">Avg Heart Rate</span>
+          <span class="stat-value">{{ avgHeartRate }} bpm</span>
+        </div>
+      </div>
+    </p-card>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <p-card header="Distance">
+      <div class="chart-container">
+        <p-chart type="line" [data]="distanceData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Heart Rate (Avg & Max)">
+      <div class="chart-container">
+        <p-chart type="line" [data]="heartRateData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Aerobic TE">
+      <div class="chart-container">
+        <p-chart type="line" [data]="aerobicTEData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Cadence (Avg & Max)">
+      <div class="chart-container">
+        <p-chart type="line" [data]="cadenceData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Pace (Avg & Best)">
+      <div class="chart-container">
+        <p-chart type="line" [data]="paceData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Stride Length">
+      <div class="chart-container">
+        <p-chart type="line" [data]="strideLengthData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Vertical Ratio">
+      <div class="chart-container">
+        <p-chart type="line" [data]="verticalRatioData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Vertical Oscillation">
+      <div class="chart-container">
+        <p-chart type="line" [data]="verticalOscillationData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Ground Contact Time">
+      <div class="chart-container">
+        <p-chart type="line" [data]="groundContactTimeData" [options]="chartOptions" />
+      </div>
+    </p-card>
+
+    <p-card header="Power (Avg & Max)">
+      <div class="chart-container">
+        <p-chart type="line" [data]="powerData" [options]="chartOptions" />
+      </div>
+    </p-card>
+  </div>
+
+  <!-- Recent Activities Table -->
+  <p-card header="Recent Activities">
+    <p-table [value]="getRecentActivities()" [tableStyle]="{ 'min-width': '50rem' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Distance (km)</th>
+          <th>Time</th>
+          <th>Avg Pace</th>
+          <th>Avg HR</th>
+          <th>Calories</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-activity>
+        <tr>
+          <td>{{ activity.date | date: 'short' }}</td>
+          <td>{{ activity.title }}</td>
+          <td>{{ activity.distance.toFixed(2) }}</td>
+          <td>{{ activity.time }}</td>
+          <td>{{ activity.avgPace }}</td>
+          <td>{{ activity.avgHR }}</td>
+          <td>{{ activity.calories }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>
